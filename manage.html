@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>المحتوى والإعدادات | كاسة NextStep</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0D1B3D;--cyan:#5BE3FF;--sky:#8FD3F4;--blue:#2563ff;--bg:#fff;--soft:#f2f8ff;--card:#fff;--text:#0D1B3D;--mute:#5b6783;--line:#dbe7f5;--ok:#12a36b;--err:#e0364b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+
+
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Tajawal',system-ui,sans-serif;line-height:1.7}
+.wrap{max-width:1040px;margin:auto;padding:0 18px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:58px}
+nav img{height:38px}nav a.b{font-weight:700;font-size:14px;color:var(--text);text-decoration:none;margin-inline-start:14px}
+.hero{background:radial-gradient(900px 400px at 80% -10%,color-mix(in srgb,var(--cyan) 30%,transparent),transparent),linear-gradient(180deg,var(--soft),var(--bg));padding:46px 0 36px}
+.hero .wrap{display:grid;gap:28px;align-items:center;grid-template-columns:1.2fr 1fr}
+h1{font-size:clamp(34px,7vw,58px);margin:0 0 6px;font-weight:800;line-height:1.15}
+h1 span{background:linear-gradient(90deg,var(--blue),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+.tag{font-size:19px;color:var(--mute);margin:0 0 22px}
+.btn{display:inline-block;border:0;cursor:pointer;font:700 16px 'Tajawal',sans-serif;padding:13px 26px;border-radius:14px;text-decoration:none;transition:transform .15s}
+.btn:active{transform:scale(.97)}.p{background:linear-gradient(135deg,var(--blue),#17c4f0);color:#fff;box-shadow:0 8px 22px rgba(37,99,255,.28)}
+.s{background:transparent;color:var(--text);border:1.5px solid var(--line);margin-inline-start:8px}
+.cup{display:flex;justify-content:center}
+.cup .c{width:min(260px,70vw);aspect-ratio:3/4;background:linear-gradient(160deg,rgba(255,255,255,.9),rgba(143,211,244,.35));border:2px solid var(--sky);border-radius:14px 14px 48px 48px/10px 10px 60px 60px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;box-shadow:0 24px 50px rgba(37,99,255,.2);position:relative;color:#0D1B3D}
+.cup .c img{width:96px}.cup .code{font:800 17px monospace;letter-spacing:2px;background:#fff;border:1px dashed var(--blue);border-radius:8px;padding:3px 12px}
+section{padding:42px 0}h2{font-size:28px;margin:0 0 18px;font-weight:800}
+.steps{display:grid;gap:14px;grid-template-columns:repeat(3,1fr)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.num{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--blue),var(--cyan));color:#fff;display:grid;place-items:center;font-weight:800;margin-bottom:8px}
+.formbox{background:var(--soft);border-radius:24px;padding:22px;border:1px solid var(--line)}
+form{display:grid;gap:14px;grid-template-columns:1fr 1fr}.f{display:flex;flex-direction:column;gap:5px}.full{grid-column:1/-1}
+label{font-weight:700;font-size:14px}
+input,select{font:500 16px 'Tajawal',sans-serif;padding:12px 13px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--text);width:100%}
+input:focus,select:focus{outline:2px solid var(--cyan);border-color:var(--blue)}
+.chk{display:flex;gap:8px;align-items:flex-start;font-size:14px;color:var(--mute)}.chk input{width:20px;margin-top:4px}
+#msg{display:none;padding:13px 16px;border-radius:12px;font-weight:700}
+#msg.ok{display:block;background:color-mix(in srgb,var(--ok) 14%,transparent);color:var(--ok)}#msg.err{display:block;background:color-mix(in srgb,var(--err) 12%,transparent);color:var(--err)}
+.big{font-size:44px;font-weight:800}.bar{height:16px;background:var(--line);border-radius:99px;overflow:hidden;margin:10px 0}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--cyan));border-radius:99px;transition:width .8s}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.mini{height:8px;background:var(--line);border-radius:9px;margin-top:8px;overflow:hidden}.mini i{display:block;height:100%;background:var(--sky)}
+.kpi{font-size:30px;font-weight:800}.mute{color:var(--mute);font-size:14px}
+.join{background:linear-gradient(135deg,var(--navy),#17408f);color:#fff;border-radius:26px;padding:34px;text-align:center}
+.join h2{color:#fff}footer{border-top:1px solid var(--line);padding:26px 0;color:var(--mute);font-size:14px;text-align:center}footer a{color:var(--mute);margin:0 8px}
+.demo{background:#fff7e0;color:#7a5a00;border-radius:12px;padding:9px 14px;font-size:13px;margin-bottom:14px}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:start;white-space:nowrap}
+.sc{overflow-x:auto}.pill{padding:2px 10px;border-radius:99px;font-size:12px;font-weight:700}.a{background:#d9f5e9;color:#0b7a50}.r{background:#fde3e6;color:#b4233a}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}.tools input{max-width:230px}
+.sm{padding:7px 14px;font-size:14px;border-radius:10px}
+#adm{display:none}
+@media(max-width:720px){.hero .wrap,.steps,form{grid-template-columns:1fr}.cup{order:-1}.s{margin:8px 0 0}}
+.blobs{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}.blobs i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.45;animation:dr 18s ease-in-out infinite alternate}
+.blobs i:nth-child(1){width:420px;height:420px;background:#8FD3F4;top:-100px;right:-80px}.blobs i:nth-child(2){width:380px;height:380px;background:#5b8cff;top:45%;left:-120px;animation-delay:-6s}.blobs i:nth-child(3){width:320px;height:320px;background:#5BE3FF;bottom:-80px;right:20%;animation-delay:-11s}
+@keyframes dr{to{transform:translate(40px,60px) scale(1.15)}}@keyframes fl{50%{transform:translateY(-14px) rotate(1.5deg)}}
+.hero{background:linear-gradient(180deg,color-mix(in srgb,var(--soft) 70%,transparent),transparent)}section[style]{background:color-mix(in srgb,var(--soft) 65%,transparent)!important}
+.cup .c{animation:fl 5s ease-in-out infinite}.card{transition:transform .25s,box-shadow .25s,border-color .25s}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
+.card:hover{transform:translateY(-5px);box-shadow:0 14px 30px rgba(37,99,255,.15);border-color:var(--sky)}
+.btn.p:hover{box-shadow:0 12px 28px rgba(37,99,255,.4);transform:translateY(-2px)}
+.bar i{background-size:200% 100%;animation:sh 2.5s linear infinite}@keyframes sh{to{background-position:-200% 0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+.cupimg{width:min(430px,100%);height:auto;border-radius:28px;box-shadow:0 24px 60px rgba(13,27,61,.22);animation:fl 6s ease-in-out infinite}
+.banner{background:linear-gradient(135deg,#0D1B3D,#17408f);color:#fff;border-radius:99px;padding:15px 22px;font-size:clamp(18px,4.5vw,26px);font-weight:800;text-align:center;margin-bottom:18px;box-shadow:0 12px 28px rgba(13,27,61,.25)}.banner b{color:var(--cyan)}
+.info{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;text-align:center}.info div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 8px}.info .ic{display:block;font-size:26px}.info b{display:block;font-size:clamp(15px,3.6vw,20px)}.info small{color:var(--mute)}
+@media(max-width:720px){.cupimg{width:min(340px,100%)}}
+body{background-image:linear-gradient(rgba(37,99,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(37,99,255,.05) 1px,transparent 1px);background-size:44px 44px}
+.card,.formbox{backdrop-filter:blur(8px);background:color-mix(in srgb,var(--card) 84%,transparent)}
+h2::before{content:'';display:inline-block;width:8px;height:26px;border-radius:4px;background:linear-gradient(var(--blue),var(--cyan));margin-inline-end:10px;vertical-align:-4px}
+.cdt{text-align:center;font-weight:700;margin-bottom:10px}.cd{display:flex;gap:10px;justify-content:center;margin-bottom:16px}
+.cd div{min-width:74px;background:linear-gradient(160deg,#0D1B3D,#17408f);color:#fff;border-radius:16px;padding:10px 6px;text-align:center;box-shadow:0 10px 24px rgba(13,27,61,.25)}
+.cd b{display:block;font:800 28px 'Tajawal',sans-serif;font-variant-numeric:tabular-nums}.cd small{color:var(--cyan)}
+.note{background:color-mix(in srgb,var(--cyan) 14%,transparent);border:1px dashed var(--blue);border-radius:14px;padding:11px 14px;margin-bottom:14px;font-size:14px}
+.steps.tl{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 15px;margin-bottom:8px}.faq summary{cursor:pointer;font-weight:700}
+.wheelwrap{position:relative;width:min(520px,100%);margin:18px auto}
+.wheelwrap canvas{width:100%;height:auto;border-radius:50%;border:6px solid #fff;box-shadow:0 0 0 3px var(--cyan),0 22px 44px rgba(37,99,255,.3)}
+.ptr{position:absolute;top:-16px;left:50%;transform:translateX(-50%);border:14px solid transparent;border-top:30px solid #e0364b;z-index:2;filter:drop-shadow(0 2px 3px rgba(0,0,0,.3))}
+.hub{position:absolute;inset:0;margin:auto;width:70px;height:70px;border-radius:50%;background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff;display:grid;place-items:center;font-weight:800;border:4px solid #fff}
+#wres{display:none;text-align:center;font-size:24px;padding:14px;border-radius:16px;background:linear-gradient(135deg,var(--blue),var(--cyan));color:#fff;margin-top:10px;animation:pop .5s}@keyframes pop{from{transform:scale(.6);opacity:0}}
+.win{padding:8px 12px;border-radius:12px;background:var(--soft);margin-top:6px;font-weight:700}
+/* ===== 2027 3D layer ===== */
+nav{margin:8px 10px;border-radius:20px;border:1px solid var(--line);box-shadow:0 10px 30px rgba(37,99,255,.1)}
+#sp{position:fixed;top:0;left:0;right:0;height:3px;z-index:9;transform-origin:right;transform:scaleX(0);background:linear-gradient(90deg,var(--blue),var(--cyan))}
+.cup{position:relative;perspective:1100px;min-height:300px}
+.cupimg{animation:fl2 6s ease-in-out infinite!important;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .18s ease-out;will-change:transform;position:relative;z-index:2}
+@keyframes fl2{50%{translate:0 -14px}}
+.orb{position:absolute;border-radius:50%;z-index:3;background:radial-gradient(circle at 30% 30%,#fff,var(--cyan) 38%,var(--blue));box-shadow:0 18px 36px rgba(37,99,255,.4);animation:orb 7s ease-in-out infinite}
+.o1{width:64px;height:64px;top:2%;right:2%}.o2{width:40px;height:40px;bottom:10%;left:0;animation-delay:-3s}
+@keyframes orb{50%{transform:translate3d(10px,-22px,40px) scale(1.08)}}
+.ring{position:absolute;width:118%;aspect-ratio:1;left:-9%;top:6%;border:2px solid rgba(37,99,255,.28);border-radius:50%;box-shadow:inset 0 0 30px rgba(91,227,255,.25);transform:rotateX(72deg);animation:rs 16s linear infinite}
+@keyframes rs{to{transform:rotateX(72deg) rotateZ(360deg)}}
+.cube{position:absolute;width:64px;height:64px;left:6%;bottom:2%;z-index:3;transform-style:preserve-3d;animation:cb 15s linear infinite}
+.cube s{position:absolute;inset:0;border:1.5px solid rgba(37,99,255,.55);background:linear-gradient(135deg,rgba(91,227,255,.4),rgba(37,99,255,.25))}
+.cube s:nth-child(1){transform:translateZ(32px)}.cube s:nth-child(2){transform:rotateY(180deg) translateZ(32px)}.cube s:nth-child(3){transform:rotateY(90deg) translateZ(32px)}
+.cube s:nth-child(4){transform:rotateY(-90deg) translateZ(32px)}.cube s:nth-child(5){transform:rotateX(90deg) translateZ(32px)}.cube s:nth-child(6){transform:rotateX(-90deg) translateZ(32px)}
+@keyframes cb{to{transform:rotateX(360deg) rotateY(360deg)}}
+.card{position:relative;overflow:hidden;will-change:transform}
+.card::after{content:'';position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .25s;background:radial-gradient(260px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.4),transparent 62%)}
+.card:hover::after{opacity:1}
+.btn.p{position:relative;overflow:hidden}.btn.p::after{content:'';position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:sw 4s ease-in-out infinite}
+@keyframes sw{60%,100%{left:130%}}
+h1 span{background-size:200% 100%;animation:sh 5s linear infinite}
+.cd div{transform:translateZ(0);animation:fl2 5s ease-in-out infinite}.cd div:nth-child(2){animation-delay:-1s}.cd div:nth-child(3){animation-delay:-2s}.cd div:nth-child(4){animation-delay:-3s}
+.wheelwrap canvas{box-shadow:0 0 0 3px var(--cyan),0 0 40px rgba(91,227,255,.5),0 30px 60px rgba(37,99,255,.35)}
+@media(max-width:720px){.cup{min-height:260px}.ring{display:none}}
+/* ===== خلفية بيضاء تقنية ===== */
+html{color-scheme:light}
+body{background-color:#fff;background-image:radial-gradient(900px 480px at 85% -8%,rgba(91,227,255,.16),transparent 60%),radial-gradient(700px 420px at 5% 38%,rgba(37,99,255,.08),transparent 60%),linear-gradient(rgba(37,99,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(37,99,255,.06) 1px,transparent 1px);background-size:auto,auto,40px 40px,40px 40px;background-attachment:fixed}
+.blobs i{opacity:.2}
+.hero{background:transparent}
+section[style]{background:rgba(242,248,255,.55)!important}
+.fcard{display:flex;align-items:center;gap:28px;background:linear-gradient(135deg,rgba(255,255,255,.9),rgba(232,244,255,.85));border:1px solid var(--line);border-radius:28px;padding:26px 30px;box-shadow:0 20px 50px rgba(37,99,255,.12);max-width:760px;margin:auto}
+.fph{flex:none;padding:5px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--cyan));box-shadow:0 14px 34px rgba(37,99,255,.3)}
+.fph img{display:block;width:150px;height:150px;border-radius:50%;object-fit:cover;border:4px solid #fff}
+.ftx small{color:var(--blue);font-weight:800;letter-spacing:.5px}.ftx h3{font-size:30px;margin:2px 0 6px;font-weight:800}.ftx p{margin:0 0 14px;line-height:1.9}
+.ftx .in{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:6px;background:#fff;color:#0a66c2;font:800 14px Arial,sans-serif;margin-inline-end:8px;vertical-align:middle}
+@media(max-width:720px){.fcard{flex-direction:column;text-align:center;padding:24px 18px}.fph img{width:130px;height:130px}}
+.an{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.an a.b{padding:6px 12px;border-radius:10px;margin:0}.an a.on{background:color-mix(in srgb,var(--blue) 12%,transparent);color:var(--blue)}
+.doc h1{font-size:clamp(28px,6vw,40px);margin:0 0 6px}.doc h3{margin:26px 0 6px;font-size:20px}.doc p,.doc li{line-height:2;color:var(--mute)}.doc ul,.doc ol{padding-inline-start:22px}
+.back{display:inline-block;margin:16px 0;font-weight:700;color:var(--blue);text-decoration:none}
+@media(max-width:720px){#pubnav .b:nth-child(1),#pubnav .b:nth-child(4),#pubnav .b:nth-child(5){display:none}}
+/* ===== 2027 refinements ===== */
+body{font-size:17px}
+.card,.formbox{backdrop-filter:none;border-radius:20px}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:99px;background:rgba(37,99,255,.1);color:var(--blue);font-weight:800;font-size:13px;margin-bottom:12px;border:1px solid rgba(37,99,255,.2)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.chips span{font-size:13px;font-weight:700;color:var(--mute);background:#fff;border:1px solid var(--line);border-radius:99px;padding:5px 12px}
+input,select{min-height:48px}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+.steps.tl .card{border-top:3px solid var(--cyan)}
+.sticky{display:none}
+.zoom{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;background:linear-gradient(135deg,#0D1B3D,#17408f);color:#fff;border-radius:26px;padding:26px 30px;box-shadow:0 20px 44px rgba(13,27,61,.25)}
+.zoom h2{color:#fff;margin:6px 0}.zoom h2::before{display:none}.zoom p{margin:0;color:#c8dcff}
+.live{display:inline-block;background:#e0364b;color:#fff;font-weight:800;font-size:12px;border-radius:99px;padding:3px 12px;animation:pulse 1.6s infinite}@keyframes pulse{50%{opacity:.55}}
+@media(max-width:720px){.sticky{display:block;position:fixed;bottom:calc(12px + env(safe-area-inset-bottom,0px));left:14px;right:14px;z-index:8;text-align:center;padding:14px;border-radius:16px;font-weight:800;color:#fff;text-decoration:none;background:linear-gradient(135deg,var(--blue),#17c4f0);box-shadow:0 12px 30px rgba(37,99,255,.4)}.cube{display:none}footer{padding-bottom:90px}}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="تحدي كاسة NextStep: اشترِ كاستك، سجّل كودك، وادخل التحدي. كل كاسة.. خطوة نحو مجتمع أكبر.">
+<meta name="theme-color" content="#2563ff"><meta property="og:title" content="كاسة NextStep | تحدي NextStep AI"><meta property="og:description" content="اشترِ كاستك، سجّل كودك، وادخل التحدي!"><meta property="og:type" content="website"><meta property="og:image" content="assets/cup.jpg">
+<link rel="icon" href="assets/logo.png">
+</head>
+<body data-page="manage"><div id="sp"></div><div class="blobs"><i></i><i></i><i></i></div><nav id="adminnav"><div class="wrap"><img src="assets/logo.png" alt="NextStep AI"><div class="an"><a class="b" href="admin.html">لوحة التحكم</a><a class="b on" href="manage.html">المحتوى والإعدادات</a><a class="b" href="index.html" target="_blank" rel="noopener">الموقع</a><button class="btn s sm" id="lo" style="display:none">تسجيل خروج</button></div></div></nav>
+<section><div class="wrap"><h2>المحتوى والإعدادات</h2><div class="formbox" id="login" style="max-width:420px"><div class="f"><label for="em">البريد الإلكتروني</label><input id="em" type="email" dir="ltr" autocomplete="username"></div>
+<div class="f" style="margin-top:10px"><label for="pw">كلمة المرور</label><input id="pw" type="password" dir="ltr" autocomplete="current-password"></div>
+<div id="lmsg" class="mute" style="margin-top:8px"></div><button class="btn p" id="li" style="margin-top:12px;width:100%">دخول</button></div>
+<div id="panel" style="display:none"><div class="note">تحكّم في حالة الحملة والهدف والموعد والشعار ورابط المجتمع، وأدِر الجامعات والكافتيريات والجوائز، وراجع سجل العمليات.</div><div class="card wr" style="margin:10px 0"><b>إعدادات الحملة</b><div class="tools"><label class="mute">الهدف <input id="gl" type="number" min="1" style="width:90px"></label>
+<select id="st" style="max-width:170px"><option value="upcoming">لم تبدأ</option><option value="active">نشطة</option><option value="paused">متوقفة مؤقتاً</option><option value="ended">منتهية</option></select>
+<input id="wl" dir="ltr" placeholder="رابط واتساب" style="max-width:300px"><input id="sl" placeholder="الشعار التسويقي" style="max-width:260px"></div>
+<div class="tools"><label class="mute">موعد السحب النهائي <input id="sd" type="datetime-local"></label><label class="mute">عدد الفائزين <input id="sn" type="number" min="1" style="width:80px"></label><label class="mute"><input type="checkbox" id="pw2" style="width:auto"> نشر أسماء الفائزين للعامة</label></div><div class="tools"><input id="zu" dir="ltr" placeholder="رابط اجتماع زووم (https://...)" style="max-width:340px"><input id="zi" placeholder="عنوان البث" style="max-width:240px"><label class="mute">بداية التسجيل <input id="sa" type="datetime-local"></label><label class="mute">نهاية التسجيل <input id="ea" type="datetime-local"></label><button class="btn p sm" id="sv">حفظ</button></div></div>
+<div class="card wr" style="margin:10px 0"><b>إدارة القوائم</b><div class="tools"><select id="mt" style="max-width:140px"><option value="universities">جامعة</option><option value="cafeterias">كافتيريا</option><option value="prizes">جائزة</option></select><input id="mn" placeholder="الاسم"><input id="md" placeholder="وصف الجائزة (اختياري)"><button class="btn p sm" id="ma">إضافة</button></div><div id="ml"></div></div>
+<div class="card" style="margin:10px 0"><b>🧾 سجل العمليات (آخر 100 عملية)</b><div class="sc"><table><thead><tr><th>الوقت</th><th>العملية</th><th>القسم</th><th>المعرّف</th><th>التفاصيل</th></tr></thead><tbody id="al"></tbody></table></div></div></div></div></section>
+<script>
+// ===== الإعداد: ضع بيانات مشروعك (المفتاح العام anon فقط، لا تضع service_role أبداً) =====
+var SB_URL=window.NS_URL||'',SB_KEY=window.NS_KEY||'';
+var DM=document.createElement('div');DM.options=[];var $=function(i){return document.getElementById(i)||DM},sb=null,S={},P=[],ROLE=null,rid=crypto.randomUUID();
+var M={ok:'مبارك! تم تسجيل مشاركتك بنجاح في تحدي كاسة NextStep. أنت الآن جزء من مجتمعنا. نتمنى لك التوفيق!',used:'هذا الكود مستخدم بالفعل، يرجى التأكد من الكود الموجود على كاستك.',bad:'الكود غير صحيح، يرجى مراجعة الكود والمحاولة مجدداً.',ended:'انتهى التسجيل في تحدي كاسة NextStep. شكراً لكل من شارك معنا.',closed:'التسجيل غير متاح حالياً.',student_dup:'تم تسجيل مشاركة بهذا الاسم مسبقاً، المشاركة مسموحة مرة واحدة لكل طالب.',rate:'محاولات كثيرة، يرجى الانتظار بضع دقائق ثم المحاولة.',invalid:'يرجى استكمال جميع الحقول والموافقة على الشروط.',net:'تعذر الاتصال، تحقق من الإنترنت وحاول مجدداً.'};
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function show(t,c){var m=$('msg');m.className=c;m.textContent=t}
+function opts(el,list,ph){el.innerHTML='<option value="">'+ph+'</option>'+list.map(function(x){return'<option value="'+x.id+'">'+esc(x.name)+'</option>'}).join('')}
+
+async function load(){
+ if(!sb)return;var r;try{r=await sb.rpc('public_stats')}catch(e){return}
+ if(r.error||!r.data)return;S=r.data;var s=S.settings,n=S.total,g=s.goal,p=Math.min(100,Math.round(n/g*100));
+ $('slogan').textContent=s.slogan;$('wa').href=s.whatsapp_url;$('wa2').href=s.whatsapp_url;var zl=s.zoom_url&&/^https:\/\//i.test(s.zoom_url);$('zsec').style.display=zl?'':'none';if(zl){$('za').href=s.zoom_url;$('zpt').textContent=s.zoom_title||'السحب المباشر على زووم'}
+ cu($('cnt'),n);$('goal').textContent=g;if($('sg'))$('sg').textContent=g;if($('sw'))$('sw').textContent=s.winners_count;$('pb').style.width=p+'%';$('pct').textContent='نسبة التقدم: '+p+'%'+(n>=g?' — اكتمل الهدف، السحب قريبًا!':'');
+ var mx=Math.max(1,Math.max.apply(null,S.universities.map(function(u){return u.count})));
+ $('ug').innerHTML=S.universities.map(function(u){return'<div class="card"><b>'+esc(u.name)+'</b><div class="kpi">'+u.count+'</div><div class="mute">مشاركة صحيحة</div><div class="mini"><i style="width:'+u.count/mx*100+'%"></i></div></div>'}).join('');
+ $('cg').innerHTML=S.cafeterias.map(function(c){return'<div class="card"><b>'+esc(c.name)+'</b><br><span class="pill a">متعاونة</span></div>'}).join('');
+ $('pz').innerHTML=S.prizes.map(function(z,i){return'<div class="card"><div class="num">'+(i+1)+'</div><b>'+esc(z.name)+'</b><div class="mute">'+esc(z.description||'')+'</div></div>'}).join('');
+ $('drawinfo').textContent=s.winners_count+' فائزين — يبدأ السحب عند اكتمال '+g+' مشاركة صحيحة، الساعة 6:00 مساءً من يوم الاكتمال، وكحد أقصى '+new Date(s.draw_deadline).toLocaleDateString('ar',{weekday:'long',day:'numeric',month:'long'})+'.';
+ if(S.winners&&S.winners.length){$('wsec').style.display='';$('wpub').innerHTML=S.winners.map(function(n,i){return'<div class="card"><div class="num">'+(i+1)+'</div><b>'+esc(n)+'</b></div>'}).join('')}else $('wsec').style.display='none';
+ if(!$('u').dataset.f){opts($('u'),S.universities,'اختر الجامعة');opts($('c'),S.cafeterias,'اختر الكافتيريا');$('u').dataset.f=1}
+ $('go').disabled=s.status!=='active';
+ if(s.status!=='active'&&!$('msg').className)show(s.status==='ended'?M.ended:M.closed,'err');
+ if(!$('gc').options.length)opts($('gc'),S.cafeterias,'كل الكافتيريات')}
+
+$('f').addEventListener('submit',async function(e){e.preventDefault();var b=$('go');if(b.disabled)return;
+ var n=$('n').value.trim(),u=$('u').value,c=$('c').value,cd=$('cd').value.toUpperCase().replace(/[^A-Z0-9]/g,'');
+ if(!n||!u||!c||!cd||!$('t').checked)return show(M.invalid,'err');
+ b.disabled=true;b.textContent='جارٍ التحقق...';
+ try{var r=await sb.rpc('register_participation',{p_name:n,p_university:+u,p_cafeteria:+c,p_code:cd,p_consent:true,p_request_id:rid});
+  if(r.error)throw r.error;var d=r.data;
+  if(d.ok){show(M.ok,'ok');$('f').reset();rid=crypto.randomUUID();load()}else show(M[d.error]||M.bad,'err')}
+ catch(x){show(M.net,'err')}
+ b.textContent='تأكيد المشاركة';b.disabled=!S.settings||S.settings.status!=='active'});
+
+// ===== الإدارة =====
+function dl(name,rows){var csv='\ufeff'+rows.map(function(r){return r.map(function(v){return'"'+String(v==null?'':v).replace(/"/g,'""')+'"'}).join(',')}).join('\n');var a=document.createElement('a');a.href='data:text/csv;charset=utf-8,'+encodeURIComponent(csv);a.download=name;a.click()}
+async function adminInit(){
+ if(!sb){$('lmsg').textContent='لم يتم ربط الموقع بقاعدة البيانات: عدّل ملف config.js.';return}var u=await sb.auth.getUser();
+ if(!u.data||!u.data.user){$('login').style.display='';$('panel').style.display='none';$('lo').style.display='none';return}
+ var r=await sb.rpc('my_role');ROLE=r.data;
+ if(!ROLE){$('lmsg').textContent='هذا الحساب لا يملك صلاحية إدارة.';await sb.auth.signOut();return}
+ $('login').style.display='none';$('panel').style.display='';$('lo').style.display='';
+ document.querySelectorAll('.wr').forEach(function(el){el.style.display=ROLE==='viewer'?'none':''});
+ await load();loadAdmin()}
+async function loadAdmin(){
+ var r=await sb.from('participants').select('id,name,status,created_at,code,universities(name),cafeterias(name)').order('id',{ascending:false}).limit(2000);P=r.data||[];
+ var st=(await sb.from('settings').select('*').single()).data||{};$('gl').value=st.goal||250;$('st').value=st.status||'paused';$('wl').value=st.whatsapp_url||'';$('sd').value=st.draw_deadline?tl(st.draw_deadline):'';$('sn').value=st.winners_count||3;$('sl').value=st.slogan||'';$('pw2').checked=!!st.publish_winners;$('zu').value=st.zoom_url||'';$('zi').value=st.zoom_title||'';$('sa').value=st.starts_at?tl(st.starts_at):'';$('ea').value=st.ends_at?tl(st.ends_at):'';
+ var cu=await sb.from('codes').select('*',{count:'exact',head:true}).eq('status','unused'),cs=await sb.from('codes').select('*',{count:'exact',head:true}).eq('status','used');
+ var a=P.filter(function(p){return p.status==='accepted'}).length;
+ $('kp').innerHTML=[['المشاركات الصحيحة',a],['المرفوضة',P.length-a],['الأكواد المستخدمة',cs.count||0],['الأكواد غير المستخدمة',cu.count||0],['نسبة الهدف',Math.round(a/(st.goal||250)*100)+'%']].map(function(k){return'<div class="card"><div class="mute">'+k[0]+'</div><div class="kpi">'+k[1]+'</div></div>'}).join('');
+ $('ainfo').textContent='دورك: '+ROLE;table();wheelInit();loadLists();loadCodes();loadAudit()}
+function table(){var q=$('q').value.trim().toLowerCase();
+ $('tb').innerHTML=P.filter(function(p){return!q||(p.name+p.code+(p.universities||{}).name).toLowerCase().indexOf(q)>-1}).map(function(p){var ok=p.status==='accepted';
+ return'<tr><td>'+p.id+'</td><td>'+esc(p.name)+'</td><td>'+esc((p.universities||{}).name)+'</td><td>'+esc((p.cafeterias||{}).name)+'</td><td dir="ltr">'+esc(p.code)+'</td><td>'+new Date(p.created_at).toLocaleString('ar')+'</td><td><span class="pill '+(ok?'a':'r')+'">'+(ok?'مقبول':'مرفوض')+'</span></td><td>'+(ok&&ROLE!=='viewer'?'<button class="btn s sm" data-id="'+p.id+'">إلغاء</button>':'')+'</td></tr>'}).join('')||'<tr><td colspan="8" class="mute">لا توجد مشاركات.</td></tr>'}
+$('q').addEventListener('input',table);
+$('tb').addEventListener('click',async function(e){var id=e.target.getAttribute('data-id');if(!id)return;var r=prompt('سبب إلغاء المشاركة؟');if(!r)return;
+ var x=await sb.from('participants').update({status:'rejected',reject_reason:r}).eq('id',id);if(x.error)alert(x.error.message);loadAdmin();load()});
+$('li').addEventListener('click',async function(){$('lmsg').textContent='';var r=await sb.auth.signInWithPassword({email:$('em').value.trim(),password:$('pw').value});
+ if(r.error)$('lmsg').textContent='بيانات الدخول غير صحيحة.';else adminInit()});
+$('lo').addEventListener('click',async function(){await sb.auth.signOut();adminInit()});
+$('ex').addEventListener('click',function(){dl('participants.csv',[['id','name','university','cafeteria','code','time','status']].concat(P.map(function(p){return[p.id,p.name,(p.universities||{}).name,(p.cafeterias||{}).name,p.code,p.created_at,p.status]})))});
+$('exc').addEventListener('click',async function(){var r=await sb.from('codes').select('code,cafeteria_id').eq('status','unused').limit(5000);dl('codes.csv',[['code','cafeteria_id']].concat((r.data||[]).map(function(c){return[c.code,c.cafeteria_id]})))});
+var GEN=[],CL=[];
+$('gen').addEventListener('click',async function(){var n=+$('gn').value;if(!n||n<1||n>2000)return alert('العدد بين 1 و 2000');if(!confirm('توليد '+n+' كود؟'))return;
+ var b=this;b.disabled=true;var r=await sb.rpc('generate_codes',{n:n,p_cafeteria:+$('gc').value||null});b.disabled=false;
+ if(r.error)return alert(r.error.message);GEN=r.data||[];$('gout').style.display='';
+ $('gch').innerHTML=GEN.map(function(c){return'<span class="pill a" dir="ltr" style="font:700 15px monospace;margin:3px;display:inline-block">'+esc(c)+'</span>'}).join('');loadCodes()});
+$('gcp').addEventListener('click',function(){if(navigator.clipboard)navigator.clipboard.writeText(GEN.join('\n')).then(function(){alert('تم النسخ')})});
+$('gcs').addEventListener('click',function(){dl('codes-'+Date.now()+'.csv',[['code']].concat(GEN.map(function(c){return[c]})))});
+$('gpr').addEventListener('click',function(){var w=window.open('','_blank');if(!w)return alert('اسمح بالنوافذ المنبثقة');
+ w.document.write('<html dir="rtl"><head><meta charset="utf-8"><title>أكواد الكاسات</title><style>body{font-family:sans-serif;margin:12px}.g{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.c{border:1.5px solid #2563ff;border-radius:8px;padding:10px;text-align:center;font:700 22px monospace;letter-spacing:3px;color:#0D1B3D}small{display:block;font:11px sans-serif;color:#555;letter-spacing:0}</style></head><body><div class="g">'+GEN.map(function(c){return'<div class="c">'+c+'<small>NextStep AI</small></div>'}).join('')+'</div></body></html>');
+ w.document.close();w.focus();setTimeout(function(){w.print()},300)});
+async function loadCodes(){var r=await sb.from('codes').select('code,status,created_at,used_at,cafeteria_id').order('created_at',{ascending:false}).limit(5000);CL=r.data||[];ctable()}
+function ctable(){var q=$('cq').value.trim().toUpperCase(),st=$('cs').value,pm={},cn={},w=ROLE!=='viewer',SL={unused:'غير مستخدم',used:'مستخدم',suspended:'موقوف',cancelled:'ملغي'};
+ P.forEach(function(p){pm[p.code]=p});(S.cafeterias||[]).forEach(function(c){cn[c.id]=c.name});
+ $('ct').innerHTML=CL.filter(function(c){return(!q||c.code.indexOf(q)>-1)&&(!st||c.status===st)}).slice(0,300).map(function(c){var p=pm[c.code];
+  return'<tr><td dir="ltr"><b>'+esc(c.code)+'</b></td><td>'+esc(cn[c.cafeteria_id]||'—')+'</td><td><span class="pill '+(c.status==='used'?'a':c.status==='unused'?'':'r')+'">'+SL[c.status]+'</span></td><td>'+(c.used_at?new Date(c.used_at).toLocaleString('ar'):'—')+'</td><td>'+(p?esc(p.name):'—')+'</td><td>'
+  +(p?'<button class="btn s sm" data-d="'+esc(c.code)+'">تفاصيل</button> ':'')
+  +(w&&c.status==='unused'?'<button class="btn s sm" data-a="suspended" data-c="'+esc(c.code)+'">إيقاف</button> <button class="btn s sm" data-a="cancelled" data-c="'+esc(c.code)+'">إلغاء</button>':'')
+  +(w&&c.status==='suspended'?'<button class="btn s sm" data-a="unused" data-c="'+esc(c.code)+'">تفعيل</button>':'')+'</td></tr>'}).join('')||'<tr><td colspan="6" class="mute">لا توجد أكواد.</td></tr>'}
+$('ct').addEventListener('click',async function(e){var d=e.target.getAttribute('data-d'),a=e.target.getAttribute('data-a'),c=e.target.getAttribute('data-c');
+ if(d){var p=P.filter(function(x){return x.code===d})[0];if(!p)return;var b=$('cdet');b.style.display='';
+  b.innerHTML='<b>تفاصيل المشاركة</b><br>الاسم: '+esc(p.name)+'<br>الجامعة: '+esc((p.universities||{}).name)+'<br>الكافتيريا: '+esc((p.cafeterias||{}).name)+'<br>الكود: <span dir="ltr">'+esc(p.code)+'</span><br>وقت التسجيل: '+new Date(p.created_at).toLocaleString('ar')+'<br>الحالة: '+(p.status==='accepted'?'مقبول':'مرفوض');return}
+ if(a){if(!confirm('تأكيد تغيير حالة الكود '+c+'؟'))return;var r=await sb.from('codes').update({status:a}).eq('code',c).eq('status',a==='unused'?'suspended':'unused');if(r.error)alert(r.error.message);loadCodes()}});
+$('cq').addEventListener('input',ctable);$('cs').addEventListener('change',ctable);
+$('cx').addEventListener('click',function(){var pm={};P.forEach(function(p){pm[p.code]=p});dl('all-codes.csv',[['code','status','cafeteria_id','created','used','participant','university','time']].concat(CL.map(function(c){var p=pm[c.code]||{};return[c.code,c.status,c.cafeteria_id,c.created_at,c.used_at,p.name,(p.universities||{}).name,p.created_at]})))});
+$('sv').addEventListener('click',async function(){var zz=$('zu').value.trim();if(zz&&!/^https:\/\//i.test(zz))return alert('رابط زووم يجب أن يبدأ بـ https://');var r=await sb.from('settings').update({goal:+$('gl').value||250,status:$('st').value,whatsapp_url:$('wl').value.trim(),slogan:$('sl').value.trim(),winners_count:+$('sn').value||3,publish_winners:$('pw2').checked,draw_deadline:$('sd').value?new Date($('sd').value).toISOString():undefined,zoom_url:zz||null,zoom_title:$('zi').value.trim()||null,starts_at:$('sa').value?new Date($('sa').value).toISOString():undefined,ends_at:$('ea').value?new Date($('ea').value).toISOString():undefined}).eq('id',1);alert(r.error?r.error.message:'تم الحفظ');load();loadAdmin()});
+
+
+function tl(d){var x=new Date(d);x.setMinutes(x.getMinutes()-x.getTimezoneOffset());return x.toISOString().slice(0,16)}
+function tick(){if(!S.settings)return;var d=new Date(S.settings.draw_deadline)-new Date();if(d<0)d=0;
+ [Math.floor(d/864e5),Math.floor(d/36e5)%24,Math.floor(d/6e4)%60,Math.floor(d/1e3)%60].forEach(function(v,i){$('cd'+(i+1)).textContent=String(v).padStart(2,'0')});
+ $('cdt').textContent=d?'الموعد النهائي للسحب — أو عند اكتمال العدد':'حان موعد السحب!'}
+setInterval(tick,1000);
+var WN=[],WW=[],rot=0,spinning=false;
+async function wheelInit(){var w=await sb.from('draw_winners').select('participant_id,rank,participants(name)').order('rank');WW=w.data||[];
+ var won=WW.map(function(x){return x.participant_id});WN=P.filter(function(p){return p.status==='accepted'&&won.indexOf(p.id)<0});wheelDraw();wsub()}
+function wsub(){var t=(S.settings||{}).winners_count||3;$('wsub').textContent='على العجلة '+WN.length+' مشارك — الفائزون '+WW.length+' من '+t;
+ $('spin').disabled=spinning||WW.length>=t||!WN.length;$('spin').textContent=WW.length>=t?'اكتمل السحب ✓':'🎡 دوّر العجلة (المحاولة '+(WW.length+1)+' من '+t+')';
+ $('wlist').innerHTML=WW.map(function(x){return'<div class="win">🏆 '+x.rank+'. '+esc(x.participants.name)+'</div>'}).join('')}
+function wheelDraw(){var c=$('wh');if(!c.getContext)return;var x=c.getContext('2d'),W=c.width,R=W/2-8,n=WN.length;x.clearRect(0,0,W,W);
+ if(!n){x.fillStyle='#5b8cff';x.font='700 24px Tajawal';x.textAlign='center';x.fillText('لا يوجد مشاركون على العجلة',W/2,W/2);return}
+ x.save();x.translate(W/2,W/2);x.rotate(rot);var a=2*Math.PI/n,cols=['#2563ff','#17c4f0','#0D1B3D','#5b8cff','#8FD3F4'];
+ for(var i=0;i<n;i++){x.beginPath();x.moveTo(0,0);x.arc(0,0,R,i*a,(i+1)*a);x.closePath();x.fillStyle=cols[i%5];x.fill();x.strokeStyle='#fff';x.lineWidth=2;x.stroke();
+  if(n<=60){x.save();x.rotate((i+.5)*a);x.fillStyle=(i%5===4||i%5===1)?'#0D1B3D':'#fff';x.font='700 '+Math.max(10,Math.min(20,420/n))+'px Tajawal';x.textAlign='right';x.fillText(WN[i].name.slice(0,18),R-20,5);x.restore()}}
+ x.restore()}
+$('spin').addEventListener('click',async function(){if(spinning)return;spinning=true;wsub();$('wres').style.display='none';
+ var r=await sb.rpc('draw_one');if(r.error){spinning=false;alert(r.error.message);wsub();return}
+ var d=r.data,i=WN.findIndex(function(p){return p.id===d.id});if(i<0){await wheelInit();spinning=false;wsub();return}
+ var a=2*Math.PI/WN.length,T=2*Math.PI,tgt=-Math.PI/2-(i+.5)*a+(Math.random()-.5)*a*.7,st=rot,dl2=((tgt-st)%T+T)%T+T*7,t0=performance.now();
+ (function f(t){var k=Math.min(1,(t-t0)/7000),e=1-Math.pow(1-k,4);rot=st+dl2*e;wheelDraw();
+  if(k<1)requestAnimationFrame(f);else{var w=$('wres');w.style.display='block';w.innerHTML='🎉 الفائز '+d.rank+': <b>'+esc(d.name)+'</b>';setTimeout(async function(){await wheelInit();spinning=false;wsub()},2500)}})(t0)});
+$('rst').addEventListener('click',async function(){if(!confirm('حذف نتائج السحب وإعادته من البداية؟'))return;var r=await sb.rpc('reset_draw');if(r.error)alert(r.error.message);$('wres').style.display='none';wheelInit()});
+async function loadLists(){var h='',L=['universities','cafeterias','prizes'];for(var k=0;k<3;k++){var r=await sb.from(L[k]).select('id,name').order('id');
+ h+=(r.data||[]).map(function(x){return'<span class="pill a" style="margin:3px;display:inline-block">'+esc(x.name)+' <a href="#admin" data-t="'+L[k]+'" data-i="'+x.id+'" style="color:#b4233a;font-weight:800">✕</a></span>'}).join('')+'<br>'}$('ml').innerHTML=h}
+$('ml').addEventListener('click',async function(e){var t=e.target.getAttribute('data-t');if(!t)return;e.preventDefault();if(!confirm('حذف هذا العنصر؟'))return;var r=await sb.from(t).delete().eq('id',e.target.getAttribute('data-i'));if(r.error)alert(r.error.message);loadLists();load()});
+$('ma').addEventListener('click',async function(){var t=$('mt').value,n=$('mn').value.trim();if(!n)return;var row={name:n};if(t==='prizes')row.description=$('md').value.trim();
+ var r=await sb.from(t).insert(row);if(r.error)alert(r.error.message);else{$('mn').value='';$('md').value=''}loadLists();load()});
+var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+function cu(el,to){var from=+el.textContent||0,t0=performance.now();if(RM||from===to){el.textContent=to;return}
+ (function f(t){var k=Math.min(1,(t-t0)/900);el.textContent=Math.round(from+(to-from)*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)})(t0)}
+addEventListener('scroll',function(){var h=document.documentElement,m=h.scrollHeight-h.clientHeight;$('sp').style.transform='scaleX('+(m>0?h.scrollTop/m:0)+')'},{passive:true});
+if(!RM&&document.querySelector('.hero')){
+ var hero=document.querySelector('.hero'),ci=document.querySelector('.cupimg');
+ hero.addEventListener('pointermove',function(e){var r=hero.getBoundingClientRect();ci.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*18+'deg');ci.style.setProperty('--rx',-((e.clientY-r.top)/r.height-.5)*14+'deg')});
+ hero.addEventListener('pointerleave',function(){ci.style.setProperty('--ry','0deg');ci.style.setProperty('--rx','0deg')});
+ document.addEventListener('pointermove',function(e){var c=e.target.closest&&e.target.closest('#pub .card');if(!c||c.classList.contains('sc'))return;
+  var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+  c.style.setProperty('--mx',x*100+'%');c.style.setProperty('--my',y*100+'%');
+  c.style.transform='perspective(800px) rotateX('+(-(y-.5)*8)+'deg) rotateY('+((x-.5)*10)+'deg) translateY(-4px)'});
+ document.addEventListener('pointerout',function(e){var c=e.target.closest&&e.target.closest('#pub .card');if(c)c.style.transform=''})}
+async function loadAudit(){if(!document.getElementById('al'))return;var r=await sb.from('audit_logs').select('at,action,tbl,row_id,new').order('id',{ascending:false}).limit(100),A={INSERT:'إضافة',UPDATE:'تعديل',DELETE:'حذف'},T={settings:'الإعدادات',codes:'الأكواد',participants:'المشاركون',cafeterias:'الكافتيريات',draw_winners:'السحب',draws:'السحب'};
+ $('al').innerHTML=(r.data||[]).map(function(x){return'<tr><td>'+new Date(x.at).toLocaleString('ar')+'</td><td>'+(A[x.action]||x.action)+'</td><td>'+esc(T[x.tbl]||x.tbl)+'</td><td dir="ltr">'+esc(x.row_id)+'</td><td dir="ltr" class="mute">'+esc(JSON.stringify(x.new||{}).slice(0,70))+'</td></tr>'}).join('')||'<tr><td colspan="5" class="mute">لا توجد عمليات مسجّلة.</td></tr>'}
+function route(){var pg=document.body.getAttribute('data-page');if(pg&&pg!=='public')adminInit()}
+window.addEventListener('hashchange',route);
+if(window.supabase&&SB_URL&&SB_URL.indexOf('YOUR-')<0){sb=window.supabase.createClient(SB_URL,SB_KEY);load();setInterval(load,20000)}
+else show('لم يتم ربط الموقع بقاعدة البيانات بعد: عدّل ملف config.js بقيم مشروعك.','err');
+route();
+try{var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});document.querySelectorAll('#pub h2,#pub .steps .card,#pub .formbox,#pub .join').forEach(function(el){el.classList.add('rv');io.observe(el)})}catch(e){document.querySelectorAll('.rv').forEach(function(el){el.classList.add('in')})}
+</script>
+</body>
+</html>
